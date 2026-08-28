@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Golf Scorecard</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="app-shell">
+    <header class="app-header">
+      <h1>Golf Scorecard</h1>
+      <p>Simple 18-hole score tracking</p>
+    </header>
+
+    <section id="homeView" class="view active">
+      <div class="home-actions">
+        <button id="startRoundBtn" class="primary-btn">Start Round</button>
+        <button id="historyBtn" class="secondary-btn">Round History</button>
+      </div>
+    </section>
+
+    <section id="setupView" class="view">
+      <div class="card">
+        <div class="section-heading">
+          <div>
+            <h2>New Round</h2>
+            <p>Enter the course and par for each hole.</p>
+          </div>
+          <button class="text-btn" data-home>Cancel</button>
+        </div>
+
+        <div class="form-grid">
+          <label>
+            Course name
+            <input id="courseName" type="text" placeholder="Example: City Park Golf Course" />
+          </label>
+          <label>
+            Date
+            <input id="roundDate" type="date" />
+          </label>
+        </div>
+
+        <div class="table-wrap">
+          <table class="score-table setup-table">
+            <thead>
+              <tr>
+                <th>Hole</th>
+                <th>Par</th>
+              </tr>
+            </thead>
+            <tbody id="parSetupBody"></tbody>
+          </table>
+        </div>
+
+        <button id="beginScorecardBtn" class="primary-btn full-width">Begin Scorecard</button>
+      </div>
+    </section>
+
+    <section id="scorecardView" class="view">
+      <div class="card">
+        <div class="section-heading scorecard-heading">
+          <div>
+            <h2 id="scorecardCourseName">Scorecard</h2>
+            <p id="scorecardDate"></p>
+          </div>
+          <button id="cancelScorecardBtn" class="text-btn">Cancel</button>
+        </div>
+
+        <div class="table-wrap">
+          <table class="score-table">
+            <thead>
+              <tr>
+                <th>Hole</th>
+                <th>Par</th>
+                <th>Strokes</th>
+                <th>+/-</th>
+              </tr>
+            </thead>
+            <tbody id="scorecardBody"></tbody>
+            <tfoot>
+              <tr>
+                <th>Total</th>
+                <th id="totalPar">0</th>
+                <th id="totalStrokes">0</th>
+                <th id="totalRelative">E</th>
+              </tr>
+            </tfoot>
+          </table>
+        </div>
+
+        <button id="saveRoundBtn" class="primary-btn full-width">Save Round</button>
+      </div>
+    </section>
+
+    <section id="historyView" class="view">
+      <div class="card">
+        <div class="section-heading">
+          <div>
+            <h2>Round History</h2>
+            <p>Your saved rounds are stored in this browser.</p>
+          </div>
+          <button class="text-btn" data-home>Home</button>
+        </div>
+        <div id="historyList" class="history-list"></div>
+      </div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
